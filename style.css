@@ -1,0 +1,478 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    background-color: #0b2545;
+}
+
+.section-1 {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    transition: opacity 0.9s ease, transform 1.4s ease;
+}
+
+.section-1 .bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+
+    /* Punto de anclaje al borde derecho */
+    transform-origin: 100% 50%;
+    transition: transform 2.5s ease-in-out;
+}
+
+/* Estado activo del fondo: zoom hacia la derecha */
+.section-1 .bg.zoom-derecha {
+    transform: scale(1.8);
+}
+
+.section-1 .ornaments {
+    position: absolute;
+    top: -15px;
+    left: 0;
+    width: 100%;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-1 .ornament {
+    height: clamp(250px, 32vh, 310px);
+    width: auto;
+    object-fit: contain;
+    animation: floatOrnament 3.2s ease-in-out infinite;
+}
+
+/* Pequeñas variaciones de altura y desfase para que no se muevan todos iguales */
+.section-1 .ornament:nth-child(even) {
+    height: clamp(90px, 18vh, 175px);
+    animation-duration: 3.8s;
+    animation-delay: -1.2s;
+}
+
+.section-1 .ornament:nth-child(3n) {
+    animation-delay: -2.1s;
+}
+
+@keyframes floatOrnament {
+    0%, 100% {
+        transform: translateY(-6px);
+    }
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+.section-1 .title {
+    position: relative;
+    z-index: 10;
+    height: 50%;
+    max-width: 90%;
+    object-fit: contain;
+    transition: transform 1.6s ease-in, opacity 1.3s ease-in;
+}
+
+.section-1 button {
+    position: relative;
+    z-index: 10;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    background: #1E792C;
+    color: white;
+    cursor: pointer;
+    border-radius: 99px;
+    transition: transform 1.6s ease-in, opacity 1.3s ease-in;
+}
+
+.section-1 .snow-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* --- ANIMACIONES AL HACER CLIC EN EL BOTÓN --- */
+
+.section-1.entrando .title,
+.section-1.entrando button {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-30vw) scale(1.45);
+}
+
+.section-1.entrando .ornaments {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+/* Cuando la niebla se lleva la escena hacia la izquierda */
+.section-1.llevada-por-niebla {
+    opacity: 0;
+    transform: translateX(-18vw);
+    pointer-events: none;
+}
+
+/* =========================================
+   NIEBLA DE DERECHA A IZQUIERDA
+   ========================================= */
+.niebla-transicion {
+    position: fixed;
+    inset: 0;
+    width: 140vw;
+    height: 100vh;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    /* Entra desde la derecha hacia la izquierda */
+    transform: translateX(100vw);
+    background:
+        radial-gradient(ellipse at 25% 45%, rgba(235, 245, 255, 0.92) 0%, rgba(210, 228, 248, 0.65) 35%, transparent 70%),
+        radial-gradient(ellipse at 60% 70%, rgba(245, 250, 255, 0.88) 0%, rgba(195, 218, 242, 0.55) 40%, transparent 72%),
+        linear-gradient(
+            90deg,
+            rgba(225, 238, 252, 0) 0%,
+            rgba(225, 238, 252, 0.72) 22%,
+            rgba(240, 248, 255, 0.95) 50%,
+            rgba(215, 232, 250, 0.78) 78%,
+            rgba(225, 238, 252, 0) 100%
+        );
+    filter: blur(18px);
+}
+
+.niebla-transicion.activa {
+    opacity: 1;
+    animation: barrerNieblaDerechaIzquierda 2.4s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+@keyframes barrerNieblaDerechaIzquierda {
+    0% {
+        transform: translateX(100vw);
+        opacity: 0.2;
+    }
+    25% {
+        opacity: 1;
+    }
+    55% {
+        transform: translateX(-15vw);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-140vw);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   SIGUIENTE ESCENA (FONDO AZUL)
+   ========================================= */
+.section-2 {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;       /* Oculta la barra en Firefox */
+    -ms-overflow-style: none;    /* Oculta la barra en Edge/IE antiguos */
+    transition: opacity 1.1s ease, visibility 1.1s ease;
+}
+
+/* Oculta la barra en Chrome, Edge, Safari y Opera */
+.section-2::-webkit-scrollbar {
+    display: none;
+}
+
+.section-2 .bg-azul {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0d2b52 0%, #154378 55%, #1d5ca3 100%);
+}
+
+.section-2.activa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* =========================================
+   TELÓN DE TEATRO (SOLO CORTINAS)
+   ========================================= */
+.telon-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.telon-overlay:not(.abierto) {
+    pointer-events: auto;
+}
+
+.telon-hoja {
+    position: absolute;
+    top: -2%;
+    width: 51.5%;
+    height: 104%;
+    background-color: #7c0815;
+    background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, transparent 18%, transparent 85%, rgba(0, 0, 0, 0.5) 100%),
+        repeating-linear-gradient(
+            90deg,
+            #3d0208 0px,
+            #8f0918 18px,
+            #ba1224 34px,
+            #6e0611 52px,
+            #2e0105 68px
+        );
+    background-size: 100% 100%, 136px 100%;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65);
+    transition: transform 2.4s cubic-bezier(0.65, 0, 0.25, 1);
+    will-change: transform;
+}
+
+.telon-izquierdo {
+    left: 0;
+    transform-origin: left center;
+    box-shadow: 12px 0 35px rgba(0, 0, 0, 0.75), inset -15px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.telon-derecho {
+    right: 0;
+    transform-origin: right center;
+    box-shadow: -12px 0 35px rgba(0, 0, 0, 0.75), inset 15px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.telon-borde {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: linear-gradient(
+        180deg,
+        #b8860b 0%,
+        #ffd700 25%,
+        #daa520 50%,
+        #ffd700 75%,
+        #996515 100%
+    );
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.telon-izquierdo .telon-borde {
+    right: 0;
+}
+
+.telon-derecho .telon-borde {
+    left: 0;
+}
+
+.telon-bambalina {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(45px, 8vh, 80px);
+    z-index: 5;
+    background-color: #6b0510;
+    background-image:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.15) 75%, rgba(0, 0, 0, 0.6)),
+        repeating-linear-gradient(
+            90deg,
+            #380107 0px,
+            #850816 22px,
+            #a80f20 42px,
+            #5c040d 64px
+        );
+    border-bottom: 4px solid #d4af37;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    transition: transform 2s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+.telon-overlay.abierto .telon-izquierdo {
+    transform: translateX(-96%) scaleX(0.85);
+}
+
+.telon-overlay.abierto .telon-derecho {
+    transform: translateX(96%) scaleX(0.85);
+}
+
+.telon-overlay.abierto .telon-bambalina {
+    transform: translateY(-105%);
+}
+
+/* =========================================
+   SIGUIENTE ESCENA (INTERIOR DE CABAÑA CON SCROLL)
+   ========================================= */
+.section-2 {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 20;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;      /* Habilita el scroll vertical */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: opacity 1.1s ease, visibility 1.1s ease;
+}
+
+.section-2.activa {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.cabana-escena {
+    position: relative;
+    width: 100%;
+    height: 165vh;         /* Misma altura total para cabaña y árbol */
+    display: flex;
+    align-items: flex-end; /* Ambos anclados al suelo de la escena */
+    justify-content: center;
+    background: #221007;
+}
+
+.cabana-bg {
+    position: absolute;    /* Se desplaza junto con el contenedor al hacer scroll */
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.tree-container {
+    position: relative;
+    z-index: 2;
+    height: 160vh;         /* Sobrepasa la altura de 100vh hacia arriba */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 4vh;
+    padding-bottom: 1.5vh;
+}
+
+.christmas-tree {
+    height: 100%;
+    width: auto;
+    max-width: none;       /* Permite que crezca proporcionalmente */
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+}
+
+/* Animación de luces multicolor fijas en su lugar */
+.bulb {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkleBulb 1.8s ease-in-out infinite alternate;
+}
+
+.bulb.b2 {
+    animation-delay: -0.6s;
+    animation-duration: 2.1s;
+}
+
+.bulb.b3 {
+    animation-delay: -1.2s;
+    animation-duration: 1.5s;
+}
+
+@keyframes twinkleBulb {
+    0% {
+        opacity: 0.45;
+        transform: scale(0.94);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* Estrella brillante */
+.tree-star {
+    transform-origin: 300px 70px;
+    animation: starPulse 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1.06);
+        opacity: 1;
+    }
+}
+
+@keyframes giftShimmer {
+    0% { filter: brightness(0.96); }
+    100% { filter: brightness(1.08); }
+}
+
+/* Chimenea encendida */
+.chimenea-fuego {
+    transform-origin: 132px 302px;
+    animation: flickerFire 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes flickerFire {
+    0% { transform: scaleY(0.94) skewX(-2deg); opacity: 0.92; }
+    100% { transform: scaleY(1.06) skewX(2deg); opacity: 1; }
+}
+
+.fire-glow-ambient {
+    animation: glowPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+    0% { opacity: 0.72; }
+    100% { opacity: 1; }
+}
+
+/* Estrellas nocturnas de la ventana */
+.cabana-star {
+    animation: starWindow 2.8s ease-in-out infinite alternate;
+}
+.cabana-star.s2 { animation-delay: -1s; }
+.cabana-star.s3 { animation-delay: -1.9s; }
+
+@keyframes starWindow {
+    0% { opacity: 0.35; }
+    100% { opacity: 1; }
+}
+

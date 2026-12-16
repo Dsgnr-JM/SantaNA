@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SantaAna</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Telón superpuesto a pantalla completa -->
+    <div class="telon-overlay" id="telon" aria-hidden="true">
+        <div class="telon-bambalina"></div>
+        <div class="telon-hoja telon-izquierdo">
+            <div class="telon-borde"></div>
+        </div>
+        <div class="telon-hoja telon-derecho">
+            <div class="telon-borde"></div>
+        </div>
+    </div>
+
+    <!-- Niebla que barre de derecha a izquierda al final de la escena -->
+    <div class="niebla-transicion" id="niebla" aria-hidden="true"></div>
+
+    <section class="section-1">
+        <canvas class="snow-canvas" aria-hidden="true"></canvas>
+        <div class="ornaments">
+            <img src="./assets/adorno0000.png" class="ornament" alt="">
+            <img src="./assets/adorno20000.png" class="ornament" alt="">
+            <img src="./assets/adorno30000.png" class="ornament" alt="">
+            <img src="./assets/adorno40000.png" class="ornament" alt="">
+            <img src="./assets/adorno0000.png" class="ornament" alt="">
+            <img src="./assets/adorno20000.png" class="ornament" alt="">
+            <img src="./assets/adorno30000.png" class="ornament" alt="">
+            <img src="./assets/adorno40000.png" class="ornament" alt="">
+        </div>
+
+        <img src="./assets/title.png" class="title" alt="SantaAna">
+        <img src="./assets/background1.jpg" class="bg" alt="">
+        <button type="button">Presione para ir a la cabana</button>
+    </section>
+
+    <!-- Siguiente escena: Interior de cabaña con árbol de Navidad -->
+    <section class="section-2" id="escena-2">
+        <div class="cabana-escena">
+
+            <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" class="cabana-bg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3a1e10" />
+                        <stop offset="55%" stop-color="#4e2a16" />
+                        <stop offset="100%" stop-color="#2c150a" />
+                    </linearGradient>
+                    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#462514" />
+                        <stop offset="100%" stop-color="#221008" />
+                    </linearGradient>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#061224" />
+                        <stop offset="100%" stop-color="#102a4e" />
+                    </linearGradient>
+                    <radialGradient id="fireAmbient" cx="50%" cy="60%" r="50%">
+                        <stop offset="0%" stop-color="#ff8c24" stop-opacity="0.48" />
+                        <stop offset="55%" stop-color="#ff5e13" stop-opacity="0.16" />
+                        <stop offset="100%" stop-color="#ff5e13" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+
+                <!-- Paredes de troncos -->
+                <rect width="1200" height="530" fill="url(#wallGrad)" />
+                <g stroke="#221007" stroke-width="3.5" opacity="0.65">
+                    <line x1="0" y1="55" x2="1200" y2="55" />
+                    <line x1="0" y1="115" x2="1200" y2="115" />
+                    <line x1="0" y1="175" x2="1200" y2="175" />
+                    <line x1="0" y1="235" x2="1200" y2="235" />
+                    <line x1="0" y1="295" x2="1200" y2="295" />
+                    <line x1="0" y1="355" x2="1200" y2="355" />
+                    <line x1="0" y1="415" x2="1200" y2="415" />
+                    <line x1="0" y1="475" x2="1200" y2="475" />
+                </g>
+
+                <!-- Vigas verticales de madera -->
+                <rect x="0" y="0" width="42" height="530" fill="#2a140a" />
+                <rect x="1158" y="0" width="42" height="530" fill="#2a140a" />
+                <rect x="0" y="518" width="1200" height="16" fill="#221007" />
+
+                <!-- Suelo de tablones en perspectiva -->
+                <rect y="530" width="1200" height="190" fill="url(#floorGrad)" />
+                <g stroke="#1a0b05" stroke-width="2.5" opacity="0.6">
+                    <line x1="0" y1="565" x2="1200" y2="565" />
+                    <line x1="0" y1="610" x2="1200" y2="610" />
+                    <line x1="0" y1="665" x2="1200" y2="665" />
+                    <line x1="150" y1="530" x2="50" y2="720" />
+                    <line x1="350" y1="530" x2="290" y2="720" />
+                    <line x1="600" y1="530" x2="600" y2="720" />
+                    <line x1="850" y1="530" x2="910" y2="720" />
+                    <line x1="1050" y1="530" x2="1150" y2="720" />
+                </g>
+
+                <!-- Ventana nocturna estrellada (izquierda, sin nieve) -->
+                <g transform="translate(95, 115)">
+                    <rect width="210" height="230" rx="6" fill="url(#skyGrad)" stroke="#241108" stroke-width="14" />
+                    <circle cx="48" cy="48" r="2.2" fill="#fff7c2" class="cabana-star" />
+                    <circle cx="155" cy="40" r="2.6" fill="#ffffff" class="cabana-star s2" />
+                    <circle cx="95" cy="82" r="1.8" fill="#dbeeff" class="cabana-star s3" />
+                    <circle cx="170" cy="115" r="2.2" fill="#fff7c2" class="cabana-star" />
+                    <circle cx="40" cy="145" r="1.7" fill="#ffffff" class="cabana-star s2" />
+                    <circle cx="135" cy="165" r="2.1" fill="#dbeeff" class="cabana-star s3" />
+                    <circle cx="72" cy="195" r="1.8" fill="#fff7c2" class="cabana-star" />
+                    <!-- Luna creciente -->
+                    <path d="M148 56 a18 18 0 1 0 16 24 a14 14 0 1 1 -16 -24 z" fill="#ffe89c" opacity="0.92" />
+                    <!-- Marcos de madera -->
+                    <line x1="105" y1="0" x2="105" y2="230" stroke="#241108" stroke-width="10" />
+                    <line x1="0" y1="115" x2="210" y2="115" stroke="#241108" stroke-width="10" />
+                    <rect x="-14" y="226" width="238" height="18" rx="4" fill="#3a1c0e" stroke="#1e0d06"
+                        stroke-width="2" />
+                </g>
+
+                <!-- Chimenea de piedra (derecha) -->
+                <g transform="translate(860, 195)">
+                    <!-- Tiro / conducto de piedra extendido hasta arriba del todo -->
+                    <rect x="26" y="-195" width="213" height="195" fill="#4f4a46" stroke="#2b2725" stroke-width="3" />
+                    <g fill="#615b56" stroke="#36312e" stroke-width="2">
+                        <!-- Fila 1 (arriba del todo) -->
+                        <rect x="38" y="-185" width="60" height="30" rx="4" />
+                        <rect x="106" y="-185" width="54" height="30" rx="4" />
+                        <rect x="168" y="-185" width="58" height="30" rx="4" />
+                        <!-- Fila 2 -->
+                        <rect x="38" y="-147" width="82" height="30" rx="4" />
+                        <rect x="128" y="-147" width="98" height="30" rx="4" />
+                        <!-- Fila 3 -->
+                        <rect x="38" y="-109" width="54" height="30" rx="4" />
+                        <rect x="100" y="-109" width="70" height="30" rx="4" />
+                        <rect x="178" y="-109" width="48" height="30" rx="4" />
+                        <!-- Fila 4 -->
+                        <rect x="38" y="-71" width="76" height="30" rx="4" />
+                        <rect x="122" y="-71" width="52" height="30" rx="4" />
+                        <rect x="182" y="-71" width="44" height="30" rx="4" />
+                        <!-- Fila 5 (empalma con la chimenea) -->
+                        <rect x="38" y="-33" width="66" height="28" rx="4" />
+                        <rect x="112" y="-33" width="114" height="28" rx="4" />
+                    </g>
+                    <!-- Estructura principal -->
+                    <rect x="0" y="0" width="265" height="335" fill="#4f4a46" stroke="#2b2725" stroke-width="3" />
+                    <!-- Piedras -->
+                    <g fill="#615b56" stroke="#36312e" stroke-width="2">
+                        <rect x="12" y="18" width="58" height="32" rx="4" />
+                        <rect x="78" y="18" width="84" height="32" rx="4" />
+                        <rect x="170" y="18" width="82" height="32" rx="4" />
+                        <rect x="12" y="58" width="76" height="32" rx="4" />
+                        <rect x="96" y="58" width="68" height="32" rx="4" />
+                        <rect x="172" y="58" width="80" height="32" rx="4" />
+                        <rect x="12" y="150" width="44" height="38" rx="4" />
+                        <rect x="208" y="150" width="44" height="38" rx="4" />
+                        <rect x="12" y="196" width="44" height="44" rx="4" />
+                        <rect x="208" y="196" width="44" height="44" rx="4" />
+                        <rect x="12" y="248" width="44" height="44" rx="4" />
+                        <rect x="208" y="248" width="44" height="44" rx="4" />
+                    </g>
+                    <!-- Repisa de madera -->
+                    <rect x="-18" y="102" width="301" height="24" rx="5" fill="#3b1d0f" stroke="#1e0d06"
+                        stroke-width="3" />
+                    <!-- Guirnalda en la repisa -->
+                    <path d="M-8 122 Q45 148 95 124 Q145 148 195 124 Q245 148 274 122" fill="none" stroke="#1b5e2e"
+                        stroke-width="11" stroke-linecap="round" />
+                    <circle cx="42" cy="134" r="5" fill="#e63946" />
+                    <circle cx="132" cy="134" r="5" fill="#ffd166" />
+                    <circle cx="222" cy="134" r="5" fill="#e63946" />
+                    <!-- Calcetines navideños -->
+                    <g transform="translate(22, 126)">
+                        <rect width="20" height="34" rx="5" fill="#c1121f" />
+                        <rect x="-2" y="0" width="24" height="9" rx="3" fill="#f8f9fa" />
+                        <ellipse cx="14" cy="36" rx="13" ry="8" fill="#c1121f" />
+                    </g>
+                    <g transform="translate(122, 128)">
+                        <rect width="20" height="34" rx="5" fill="#1e792c" />
+                        <rect x="-2" y="0" width="24" height="9" rx="3" fill="#f8f9fa" />
+                        <ellipse cx="14" cy="36" rx="13" ry="8" fill="#1e792c" />
+                    </g>
+                    <g transform="translate(216, 126)">
+                        <rect width="20" height="34" rx="5" fill="#c1121f" />
+                        <rect x="-2" y="0" width="24" height="9" rx="3" fill="#f8f9fa" />
+                        <ellipse cx="14" cy="36" rx="13" ry="8" fill="#c1121f" />
+                    </g>
+                    <!-- Cavidad del fuego -->
+                    <path d="M58 335 L58 195 Q132 145 206 195 L206 335 Z" fill="#140b08" />
+                    <!-- Leños -->
+                    <rect x="82" y="298" width="100" height="18" rx="6" fill="#4a2614" transform="rotate(-6 132 307)" />
+                    <rect x="86" y="302" width="92" height="16" rx="6" fill="#3b1d0f" transform="rotate(7 132 310)" />
+                    <!-- Llamas animadas -->
+                    <g class="chimenea-fuego">
+                        <path d="M132 212 C158 242 178 272 152 305 C140 312 124 312 112 305 C86 272 106 242 132 212 Z"
+                            fill="#ff5400" />
+                        <path d="M132 232 C150 256 160 278 144 304 C136 308 128 308 120 304 C104 278 114 256 132 232 Z"
+                            fill="#ff9e00" />
+                        <path d="M132 256 C142 272 146 286 136 302 C132 305 128 305 128 302 C118 286 122 272 132 256 Z"
+                            fill="#fff099" />
+                    </g>
+                    <!-- Base de la chimenea -->
+                    <rect x="-14" y="325" width="293" height="22" rx="4" fill="#3b3633" stroke="#221f1d"
+                        stroke-width="2" />
+                </g>
+
+                <!-- Resplandor cálido del fuego -->
+                <circle cx="992" cy="465" r="320" fill="url(#fireAmbient)" class="fire-glow-ambient" />
+
+                <!-- Alfombra tejida bajo el árbol -->
+                <ellipse cx="600" cy="618" rx="310" ry="62" fill="#7c1d26" stroke="#c99738" stroke-width="6" />
+                <ellipse cx="600" cy="618" rx="265" ry="48" fill="#5e141b" stroke="#e2b758" stroke-width="2"
+                    stroke-dasharray="14 8" />
+            </svg>
+
+            <!-- Árbol de Navidad protagonista (ancho, alto, luces multicolor y regalos) -->
+            <div class="tree-container">
+                <svg viewBox="0 0 600 720" class="christmas-tree" aria-label="Árbol de Navidad decorado">
+                    <defs>
+                        <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#3b1d0d" />
+                            <stop offset="50%" stop-color="#69361c" />
+                            <stop offset="100%" stop-color="#2e1508" />
+                        </linearGradient>
+                        <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#196f3d" />
+                            <stop offset="100%" stop-color="#0b3d1e" />
+                        </linearGradient>
+                        <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#27ae60" />
+                            <stop offset="100%" stop-color="#145a32" />
+                        </linearGradient>
+                        <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fff8b0" stop-opacity="1" />
+                            <stop offset="45%" stop-color="#ffd700" stop-opacity="0.7" />
+                            <stop offset="100%" stop-color="#ffd700" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="bulbGlow" x="-80%" y="-80%" width="260%" height="260%">
+                            <feGaussianBlur stdDeviation="4.5" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Tronco -->
+                    <rect x="266" y="558" width="68" height="82" rx="6" fill="url(#trunkGrad)" />
+
+                    <!-- 6 capas frondosas (ancho y alto) -->
+                    <path d="M300 390 L60 590 Q300 622 540 590 Z" fill="url(#pineDark)" />
+                    <path d="M300 315 L92 508 Q300 538 508 508 Z" fill="url(#pineLight)" />
+                    <path d="M300 248 L128 424 Q300 452 472 424 Z" fill="url(#pineDark)" />
+                    <path d="M300 185 L162 342 Q300 368 438 342 Z" fill="url(#pineLight)" />
+                    <path d="M300 128 L196 266 Q300 288 404 266 Z" fill="url(#pineDark)" />
+                    <path d="M300 78 L232 194 Q300 212 368 194 Z" fill="url(#pineLight)" />
+
+                    <!-- Guirnaldas doradas -->
+                    <g fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" opacity="0.9">
+                        <path d="M242 182 Q300 214 358 182" />
+                        <path d="M204 258 Q300 298 396 258" />
+                        <path d="M168 336 Q300 384 432 336" />
+                        <path d="M134 416 Q300 472 466 416" />
+                        <path d="M98 498 Q300 562 502 498" />
+                        <path d="M72 574 Q300 632 528 574" />
+                    </g>
+
+                    <!-- Esferas metálicas -->
+                    <circle cx="272" cy="176" r="9" fill="#e63946" />
+                    <circle cx="328" cy="182" r="8" fill="#ffd166" />
+                    <circle cx="235" cy="252" r="10" fill="#4cc9f0" />
+                    <circle cx="305" cy="264" r="11" fill="#e63946" />
+                    <circle cx="364" cy="250" r="9" fill="#ffd166" />
+                    <circle cx="202" cy="332" r="11" fill="#ffd166" />
+                    <circle cx="268" cy="348" r="12" fill="#b5179e" />
+                    <circle cx="342" cy="344" r="11" fill="#e63946" />
+                    <circle cx="402" cy="330" r="10" fill="#4cc9f0" />
+                    <circle cx="164" cy="414" r="12" fill="#e63946" />
+                    <circle cx="242" cy="432" r="12" fill="#ffd166" />
+                    <circle cx="318" cy="438" r="13" fill="#4cc9f0" />
+                    <circle cx="388" cy="428" r="12" fill="#b5179e" />
+                    <circle cx="438" cy="412" r="11" fill="#ffd166" />
+                    <circle cx="132" cy="496" r="13" fill="#b5179e" />
+                    <circle cx="208" cy="518" r="13" fill="#e63946" />
+                    <circle cx="288" cy="526" r="14" fill="#ffd166" />
+                    <circle cx="368" cy="520" r="13" fill="#4cc9f0" />
+                    <circle cx="448" cy="508" r="13" fill="#e63946" />
+                    <circle cx="486" cy="492" r="12" fill="#ffd166" />
+
+                    <!-- Lazos rojos -->
+                    <g fill="#d62828" stroke="#8a1111" stroke-width="1.5">
+                        <path d="M294 218 L278 208 L282 226 Z M306 218 L322 208 L318 226 Z" />
+                        <circle cx="300" cy="218" r="5" fill="#ff4d4d" />
+                        <path d="M214 382 L196 370 L200 392 Z M226 382 L244 370 L240 392 Z" />
+                        <circle cx="220" cy="382" r="5.5" fill="#ff4d4d" />
+                        <path d="M374 470 L356 458 L360 480 Z M386 470 L404 458 L400 480 Z" />
+                        <circle cx="380" cy="470" r="5.5" fill="#ff4d4d" />
+                    </g>
+
+                    <!-- Luces multicolor animadas -->
+                    <g filter="url(#bulbGlow)">
+                        <circle cx="268" cy="146" r="6" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="332" cy="148" r="6" fill="#00e5ff" class="bulb b2" />
+                        <circle cx="300" cy="162" r="6" fill="#ffe600" class="bulb b3" />
+                        <circle cx="226" cy="218" r="6.5" fill="#39ff14" class="bulb b2" />
+                        <circle cx="282" cy="236" r="6.5" fill="#ff00ff" class="bulb b3" />
+                        <circle cx="354" cy="222" r="6.5" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="192" cy="296" r="7" fill="#ffe600" class="bulb b3" />
+                        <circle cx="256" cy="312" r="7" fill="#00e5ff" class="bulb b1" />
+                        <circle cx="326" cy="306" r="7" fill="#39ff14" class="bulb b2" />
+                        <circle cx="394" cy="298" r="7" fill="#ff00ff" class="bulb b3" />
+                        <circle cx="158" cy="378" r="7.5" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="226" cy="396" r="7.5" fill="#39ff14" class="bulb b2" />
+                        <circle cx="298" cy="402" r="7.5" fill="#ffe600" class="bulb b3" />
+                        <circle cx="372" cy="394" r="7.5" fill="#00e5ff" class="bulb b1" />
+                        <circle cx="436" cy="380" r="7.5" fill="#ff00ff" class="bulb b2" />
+                        <circle cx="122" cy="462" r="8" fill="#00e5ff" class="bulb b2" />
+                        <circle cx="196" cy="478" r="8" fill="#ff00ff" class="bulb b3" />
+                        <circle cx="272" cy="488" r="8" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="348" cy="484" r="8" fill="#ffe600" class="bulb b2" />
+                        <circle cx="424" cy="474" r="8" fill="#39ff14" class="bulb b3" />
+                        <circle cx="478" cy="460" r="8" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="96" cy="548" r="8" fill="#ffe600" class="bulb b3" />
+                        <circle cx="176" cy="566" r="8" fill="#39ff14" class="bulb b1" />
+                        <circle cx="256" cy="574" r="8" fill="#00e5ff" class="bulb b2" />
+                        <circle cx="338" cy="576" r="8" fill="#ff00ff" class="bulb b3" />
+                        <circle cx="422" cy="566" r="8" fill="#ff3b30" class="bulb b1" />
+                        <circle cx="496" cy="552" r="8" fill="#ffe600" class="bulb b2" />
+                    </g>
+
+                    <!-- Estrella brillante en la punta -->
+                    <g class="tree-star">
+                        <circle cx="300" cy="70" r="46" fill="url(#starGlow)" />
+                        <polygon points="300,32 311,58 340,60 318,78 325,106 300,90 275,106 282,78 260,60 289,58"
+                            fill="#ffd700" stroke="#fff3b0" stroke-width="2" />
+                    </g>
+
+                    <!-- Regalos animados en la base -->
+                    <g class="gift g1" transform="translate(115, 566)">
+                        <rect width="84" height="72" rx="6" fill="#d62828" />
+                        <rect x="35" y="0" width="14" height="72" fill="#ffd166" />
+                        <rect x="0" y="28" width="84" height="14" fill="#ffd166" />
+                        <path d="M42 0 C22 -18 14 2 42 0 C70 -18 62 2 42 0 Z" fill="#ffd166" />
+                    </g>
+                    <g class="gift g2" transform="translate(216, 584)">
+                        <rect width="74" height="58" rx="6" fill="#1d3557" />
+                        <rect x="31" y="0" width="12" height="58" fill="#a8dadc" />
+                        <rect x="0" y="23" width="74" height="12" fill="#a8dadc" />
+                        <path d="M37 0 C20 -15 12 2 37 0 C62 -15 54 2 37 0 Z" fill="#a8dadc" />
+                    </g>
+                    <g class="gift g3" transform="translate(314, 574)">
+                        <rect width="82" height="68" rx="6" fill="#e9c46a" />
+                        <rect x="34" y="0" width="14" height="68" fill="#e76f51" />
+                        <rect x="0" y="27" width="82" height="14" fill="#e76f51" />
+                        <path d="M41 0 C22 -16 14 2 41 0 C68 -16 60 2 41 0 Z" fill="#e76f51" />
+                    </g>
+                    <g class="gift g4" transform="translate(412, 562)">
+                        <rect width="78" height="76" rx="6" fill="#2a9d8f" />
+                        <rect x="32" y="0" width="14" height="76" fill="#f4a261" />
+                        <rect x="0" y="31" width="78" height="14" fill="#f4a261" />
+                        <path d="M39 0 C20 -18 12 2 39 0 C66 -18 58 2 39 0 Z" fill="#f4a261" />
+                    </g>
+                </svg>
+                
+            </div>
+        </div>
+    </section>
+
+    <script src="./snow.js"></script>
+    <script src="./telon.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
