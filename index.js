@@ -6,6 +6,8 @@
     const section2 = document.getElementById("escena-2");
 
     const cabanaEscena = document.querySelector(".cabana-escena");
+    const cabanaBg = document.getElementById("cabana-bg");
+    const cabanaWallExtra = document.getElementById("cabana-wall-extra");
     const treeContainer = document.getElementById("tree-container");
     const treeSvg = document.getElementById("christmas-tree");
     const trunkGroup = document.getElementById("tree-trunk-group");
@@ -25,7 +27,7 @@
     const SANITY_PROJECT_ID = "g6v623k6";
     const SANITY_DATASET = "production";
     const SANITY_API_VERSION = "v2025-02-19";
-    const SANITY_QUERY = '*[_type=="item"]{"nombre":nombre,"imagen":imagen.asset->url}';
+    const SANITY_QUERY = '*[_type=="item"] | order(_createdAt desc) {"nombre":nombre,"imagen":imagen.asset->url}';
 
     const cartasArbolFallback = [
         { nombre: "Ana", imagen: "./assets/cartas/ana.png" },
@@ -77,6 +79,55 @@
         }
     });
 
+    function extenderParedCabana(extraAltoSvg) {
+        if (!cabanaBg || !cabanaWallExtra) return;
+
+        const extra = Math.max(0, Math.ceil(extraAltoSvg));
+        cabanaBg.setAttribute("viewBox", `0 ${-extra} 1200 ${720 + extra}`);
+        cabanaWallExtra.innerHTML = "";
+
+        if (extra === 0) return;
+
+        cabanaWallExtra.appendChild(crearEl("rect", {
+            x: 0,
+            y: -extra,
+            width: 1200,
+            height: extra,
+            fill: "#3a1e10"
+        }));
+
+        const tablones = crearEl("g", {
+            stroke: "#221007",
+            "stroke-width": "3.5",
+            opacity: "0.65"
+        });
+
+        for (let y = -60; y >= -extra; y -= 60) {
+            tablones.appendChild(crearEl("line", {
+                x1: 0,
+                y1: y,
+                x2: 1200,
+                y2: y
+            }));
+        }
+        cabanaWallExtra.appendChild(tablones);
+
+        cabanaWallExtra.appendChild(crearEl("rect", {
+            x: 0,
+            y: -extra,
+            width: 42,
+            height: extra,
+            fill: "#2a140a"
+        }));
+        cabanaWallExtra.appendChild(crearEl("rect", {
+            x: 1158,
+            y: -extra,
+            width: 42,
+            height: extra,
+            fill: "#2a140a"
+        }));
+    }
+
     function construirArbolDinamico(cartas) {
         if (!treeSvg || !layersGroup || !decorationsGroup || !starGroup || !giftsGroup || !treeCardsGroup || !trunkGroup) {
             return;
@@ -89,30 +140,36 @@
             ? inicioCapaIndex + (cartas.length - 1) * separacionCapas + 2
             : 9;
         const totalCapas = Math.max(9, capaMaximaRequerida);
+        const extraCapas = Math.max(0, totalCapas - 9);
 
         const cx = 300;
-        const topY = 78;
-        const pasoY = 60;
-        const baseYPrimeraCapa = 186;
-        const ultimaCapaY = baseYPrimeraCapa + (totalCapas - 1) * pasoY;
-        const alturaTronco = 76;
+        const pasoY = 66;
+        const altoCapa = 104;
+        const alturaTronco = 78;
         const alturaRegalos = 72;
-        const margenInferior = 26;
 
-        const baseArbolY = ultimaCapaY + 24;
-        const troncoBottomY = baseArbolY + alturaTronco;
+        // Anclamos la base del árbol y hacemos crecer las capas hacia arriba
+        const ultimaCapaY = 678;
+        const baseYPrimeraCapa = ultimaCapaY - (totalCapas - 1) * pasoY;
+        const topY = baseYPrimeraCapa - 108;
+
+        const extraAltoSvg = Math.max(0, -topY + 60);
+        const minY = -extraAltoSvg;
+        const troncoBottomY = ultimaCapaY + 24 + alturaTronco;
         const giftsTopY = troncoBottomY - alturaRegalos + 6;
-        const viewBoxHeight = Math.max(780, troncoBottomY + margenInferior);
+        const viewBoxHeight = (troncoBottomY + 28) - minY;
 
-        const extraCapas = Math.max(0, totalCapas - 9);
-        const alturaVh = 165 + extraCapas * 11;
+        extenderParedCabana(extraAltoSvg);
+
+        const extraVh = extraCapas * 12;
+        const alturaVh = 165 + extraVh;
         if (treeContainer) {
-            treeContainer.style.height = `${alturaVh}vh`;
+            treeContainer.style.height = `${alturaVh - 5}vh`;
         }
         if (cabanaEscena) {
-            cabanaEscena.style.minHeight = `${alturaVh + 5}vh`;
+            cabanaEscena.style.minHeight = `${alturaVh}vh`;
         }
-        treeSvg.setAttribute("viewBox", `0 0 600 ${viewBoxHeight}`);
+        treeSvg.setAttribute("viewBox", `0 ${minY} 600 ${viewBoxHeight}`);
 
         trunkGroup.innerHTML = "";
         layersGroup.innerHTML = "";
@@ -122,9 +179,9 @@
         treeCardsGroup.innerHTML = "";
 
         trunkGroup.appendChild(crearEl("rect", {
-            x: cx - 32,
+            x: cx - 34,
             y: ultimaCapaY - 18,
-            width: 64,
+            width: 68,
             height: troncoBottomY - (ultimaCapaY - 18),
             rx: 6,
             fill: "url(#trunkGrad)"
@@ -136,7 +193,7 @@
 
         for (let i = 0; i < totalCapas; i++) {
             const yBase = baseYPrimeraCapa + i * pasoY;
-            const yPico = yBase - 104;
+            const yPico = yBase - altoCapa;
             const progreso = totalCapas > 1 ? i / (totalCapas - 1) : 1;
             const semiAncho = Math.min(
                 maxSemiAncho,
@@ -153,13 +210,15 @@
                 semiAncho,
                 ovalacionY,
                 curvoY,
-                yCarta: yBase - 34
+                yCarta: yBase - 36
             });
         }
 
         for (let i = capasData.length - 1; i >= 0; i--) {
             const c = capasData[i];
-            const fillGrad = i % 2 === 0 ? "url(#pineLight)" : "url(#pineDark)";
+            const fillGrad = i < 3
+                ? "url(#topConeGrad)"
+                : (i % 2 === 0 ? "url(#pineLight)" : "url(#pineDark)");
             const d = `M${cx} ${c.yPico} L${cx - c.semiAncho} ${c.yBase} Q${cx} ${c.curvoY} ${cx + c.semiAncho} ${c.yBase} Z`;
             layersGroup.appendChild(crearEl("path", { d, fill: fillGrad }));
         }
@@ -252,8 +311,8 @@
         });
 
         const factoresLado = [-0.28, 0.28, -0.34, 0.34];
-        const cardWidth = 46;
-        const cardHeight = 29;
+        const cardWidth = 48;
+        const cardHeight = 30;
 
         cartas.forEach((carta, idx) => {
             const layerIndex = inicioCapaIndex + idx * separacionCapas;

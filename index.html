@@ -42,7 +42,7 @@
     <section class="section-2" id="escena-2">
         <div class="cabana-escena">
 
-            <svg viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" class="cabana-bg" aria-hidden="true">
+            <svg id="cabana-bg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" class="cabana-bg" aria-hidden="true">
                 <defs>
                     <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stop-color="#3a1e10" />
@@ -64,7 +64,10 @@
                     </radialGradient>
                 </defs>
 
+                <g id="cabana-wall-extra"></g>
+
                 <rect width="1200" height="530" fill="url(#wallGrad)" />
+                <!-- resto de tu SVG de ventana, chimenea y piso igual -->
                 <g stroke="#221007" stroke-width="3.5" opacity="0.65">
                     <line x1="0" y1="55" x2="1200" y2="55" />
                     <line x1="0" y1="115" x2="1200" y2="115" />
@@ -177,12 +180,17 @@
             </svg>
 
             <div class="tree-container" id="tree-container">
-                <svg viewBox="0 0 600 720" class="christmas-tree" id="christmas-tree" aria-label="Árbol de Navidad decorado">
+                <svg viewBox="0 0 600 1280" class="christmas-tree" id="christmas-tree" aria-label="Árbol de Navidad decorado">
                     <defs>
                         <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stop-color="#3b1d0d" />
                             <stop offset="50%" stop-color="#69361c" />
                             <stop offset="100%" stop-color="#2e1508" />
+                        </linearGradient>
+                        <linearGradient id="topConeGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#34d378" />
+                            <stop offset="55%" stop-color="#1d8f4b" />
+                            <stop offset="100%" stop-color="#0e4d28" />
                         </linearGradient>
                         <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#196f3d" />
