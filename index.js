@@ -19,7 +19,6 @@
 
     const cartaModal = document.getElementById("carta-modal");
     const cartaClose = document.getElementById("carta-close");
-    const cartaPara = document.getElementById("carta-para");
     const cartaImagen = document.getElementById("carta-imagen");
 
     const svgNS = "http://www.w3.org/2000/svg";
@@ -44,9 +43,8 @@
     }
 
     function abrirCarta(nombre, imagen) {
-        if (!cartaModal || !cartaPara || !cartaImagen) return;
+        if (!cartaModal || !cartaImagen) return;
 
-        cartaPara.textContent = nombre;
         cartaImagen.src = imagen;
         cartaImagen.alt = `Carta de Navidad para ${nombre}`;
 
@@ -378,7 +376,7 @@
         if (!res.ok) {
             throw new Error(`Sanity HTTP ${res.status}`);
         }
-        const data = await res.json();
+        let data = await res.json();
         if (!Array.isArray(data.result)) {
             return [];
         }

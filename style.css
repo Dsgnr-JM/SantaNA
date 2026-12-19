@@ -497,7 +497,7 @@ body {
 
 .carta-modal-card {
     position: relative;
-    width: min(94vw, 760px); /* antes: min(92vw, 520px) */
+    width: min(94vw, 1100px); /* antes: min(92vw, 520px) */
     max-height: 92vh;       /* antes: 90vh */
     padding: 36px 32px 30px;  /* opcional: un poco más de aire interior */
     overflow-y: auto;
@@ -555,15 +555,6 @@ body {
     padding-bottom: 10px;
 }
 
-.carta-modal-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 1rem;
-    color: #3a1e10;
-    padding: 0 4px;
-}
 
 .carta-modal-meta span {
     font-weight: 700;
@@ -611,5 +602,5 @@ body {
 .carta-modal-overlay.abierta .carta-modal-image-wrap.carta-reveal {
     opacity: 1;
     transform: translateY(0);
-    transition-delay: 0.72s;
+    transition-delay: 0.45s;
 }
