@@ -32,12 +32,10 @@ body {
     object-fit: cover;
     z-index: 1;
 
-    /* Punto de anclaje al borde derecho */
     transform-origin: 100% 50%;
     transition: transform 2.5s ease-in-out;
 }
 
-/* Estado activo del fondo: zoom hacia la derecha */
 .section-1 .bg.zoom-derecha {
     transform: scale(1.8);
 }
@@ -63,7 +61,6 @@ body {
     animation: floatOrnament 3.2s ease-in-out infinite;
 }
 
-/* Pequeñas variaciones de altura y desfase para que no se muevan todos iguales */
 .section-1 .ornament:nth-child(even) {
     height: clamp(90px, 18vh, 175px);
     animation-duration: 3.8s;
@@ -114,8 +111,6 @@ body {
     pointer-events: none;
 }
 
-/* --- ANIMACIONES AL HACER CLIC EN EL BOTÓN --- */
-
 .section-1.entrando .title,
 .section-1.entrando button {
     opacity: 0;
@@ -129,16 +124,12 @@ body {
     transform: scale(0.95);
 }
 
-/* Cuando la niebla se lleva la escena hacia la izquierda */
 .section-1.llevada-por-niebla {
     opacity: 0;
     transform: translateX(-18vw);
     pointer-events: none;
 }
 
-/* =========================================
-   NIEBLA DE DERECHA A IZQUIERDA
-   ========================================= */
 .niebla-transicion {
     position: fixed;
     inset: 0;
@@ -147,7 +138,6 @@ body {
     z-index: 50;
     pointer-events: none;
     opacity: 0;
-    /* Entra desde la derecha hacia la izquierda */
     transform: translateX(100vw);
     background:
         radial-gradient(ellipse at 25% 45%, rgba(235, 245, 255, 0.92) 0%, rgba(210, 228, 248, 0.65) 35%, transparent 70%),
@@ -186,46 +176,6 @@ body {
     }
 }
 
-/* =========================================
-   SIGUIENTE ESCENA (FONDO AZUL)
-   ========================================= */
-.section-2 {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: 20;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scroll-behavior: smooth;
-    scrollbar-width: none;       /* Oculta la barra en Firefox */
-    -ms-overflow-style: none;    /* Oculta la barra en Edge/IE antiguos */
-    transition: opacity 1.1s ease, visibility 1.1s ease;
-}
-
-/* Oculta la barra en Chrome, Edge, Safari y Opera */
-.section-2::-webkit-scrollbar {
-    display: none;
-}
-
-.section-2 .bg-azul {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(180deg, #0d2b52 0%, #154378 55%, #1d5ca3 100%);
-}
-
-.section-2.activa {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-}
-
-/* =========================================
-   TELÓN DE TEATRO (SOLO CORTINAS)
-   ========================================= */
 .telon-overlay {
     position: fixed;
     inset: 0;
@@ -332,9 +282,6 @@ body {
     transform: translateY(-105%);
 }
 
-/* =========================================
-   SIGUIENTE ESCENA (INTERIOR DE CABAÑA CON SCROLL)
-   ========================================= */
 .section-2 {
     position: fixed;
     inset: 0;
@@ -344,10 +291,16 @@ body {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    overflow-y: auto;      /* Habilita el scroll vertical */
+    overflow-y: auto;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     transition: opacity 1.1s ease, visibility 1.1s ease;
+}
+
+.section-2::-webkit-scrollbar {
+    display: none;
 }
 
 .section-2.activa {
@@ -359,15 +312,15 @@ body {
 .cabana-escena {
     position: relative;
     width: 100%;
-    height: 165vh;         /* Misma altura total para cabaña y árbol */
+    min-height: 165vh;
     display: flex;
-    align-items: flex-end; /* Ambos anclados al suelo de la escena */
+    align-items: flex-end;
     justify-content: center;
     background: #221007;
 }
 
 .cabana-bg {
-    position: absolute;    /* Se desplaza junto con el contenedor al hacer scroll */
+    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -379,22 +332,22 @@ body {
 .tree-container {
     position: relative;
     z-index: 2;
-    height: 160vh;         /* Sobrepasa la altura de 100vh hacia arriba */
+    height: 160vh;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     padding-top: 4vh;
     padding-bottom: 1.5vh;
+    transition: height 0.45s ease;
 }
 
 .christmas-tree {
     height: 100%;
     width: auto;
-    max-width: none;       /* Permite que crezca proporcionalmente */
+    max-width: none;
     filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
 }
 
-/* Animación de luces multicolor fijas en su lugar */
 .bulb {
     transform-box: fill-box;
     transform-origin: center;
@@ -422,29 +375,74 @@ body {
     }
 }
 
-/* Estrella brillante */
 .tree-star {
-    transform-origin: 300px 70px;
     animation: starPulse 2.6s ease-in-out infinite alternate;
 }
 
 @keyframes starPulse {
     0% {
-        transform: scale(0.95);
         opacity: 0.9;
     }
     100% {
-        transform: scale(1.06);
         opacity: 1;
     }
 }
+
+.gift {
+    animation: giftShimmer 2.2s ease-in-out infinite alternate;
+}
+
+.gift.g2 { animation-delay: -0.5s; }
+.gift.g3 { animation-delay: -1.1s; }
+.gift.g4 { animation-delay: -1.6s; }
 
 @keyframes giftShimmer {
     0% { filter: brightness(0.96); }
     100% { filter: brightness(1.08); }
 }
 
-/* Chimenea encendida */
+.tree-card {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cardSwing 3.4s ease-in-out infinite alternate;
+    cursor: pointer;
+}
+
+.tree-card:nth-child(even) {
+    animation-delay: -1.4s;
+    animation-duration: 3.9s;
+}
+
+.tree-card-paper {
+    fill: #fffdf7;
+    stroke: #c99738;
+    stroke-width: 2;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+}
+
+.tree-card-ribbon {
+    fill: #d62828;
+}
+
+.tree-card-name {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    fill: #241108;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+@keyframes cardSwing {
+    0% {
+        transform: rotate(-3.5deg);
+    }
+    100% {
+        transform: rotate(3.5deg);
+    }
+}
+
 .chimenea-fuego {
     transform-origin: 132px 302px;
     animation: flickerFire 0.85s ease-in-out infinite alternate;
@@ -464,7 +462,6 @@ body {
     100% { opacity: 1; }
 }
 
-/* Estrellas nocturnas de la ventana */
 .cabana-star {
     animation: starWindow 2.8s ease-in-out infinite alternate;
 }
@@ -476,3 +473,143 @@ body {
     100% { opacity: 1; }
 }
 
+.carta-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(8, 12, 22, 0.72);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.carta-modal-overlay.abierta {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.carta-modal-card {
+    position: relative;
+    width: min(92vw, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf7;
+    color: #241108;
+    border: 3px solid #c99738;
+    border-radius: 16px;
+    padding: 32px 26px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    transform: translateY(28px) scale(0.84);
+    opacity: 0;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.carta-modal-overlay.abierta .carta-modal-card {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.carta-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #d62828;
+    color: #ffffff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.carta-modal-close:hover {
+    background: #b51f1f;
+    transform: scale(1.08);
+}
+
+.carta-modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.carta-modal-title {
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    color: #9e1b24;
+    border-bottom: 2px solid #e2b758;
+    padding-bottom: 10px;
+}
+
+.carta-modal-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    color: #3a1e10;
+    padding: 0 4px;
+}
+
+.carta-modal-meta span {
+    font-weight: 700;
+    color: #1e792c;
+}
+
+.carta-modal-image-wrap {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #e2b758;
+    background: #f5efe0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+
+.carta-modal-image-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: contain;
+    display: block;
+}
+
+.carta-reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.carta-modal-overlay.abierta .carta-modal-title.carta-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.25s;
+}
+
+.carta-modal-overlay.abierta .carta-modal-meta.carta-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.48s;
+}
+
+.carta-modal-overlay.abierta .carta-modal-image-wrap.carta-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.72s;
+}
